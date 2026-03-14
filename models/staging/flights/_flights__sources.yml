@@ -1,0 +1,109 @@
+sources:
+  - name: demo_src
+    database: dwh_flight # По-умолчанию берется из profiles.yml
+    schema: demo_src # Если name и schema совпадают не обязательно указывать
+    description: Данные из БД авиаперелетов
+    tables:
+      - name: aircrafts
+        description: "Модели самолетов"
+        columns:
+          - name: aircraft_code
+            description: Код модели самолета
+          - name: model
+            description: Наименование модели самолета
+          - name: range
+            description: Дальность перелета самолета
+      - name: airports
+        description: "Аэропорты"
+        columns:
+          - name: airport_code
+            description: Код аэропорта
+          - name: airport_name
+            description: Наименоваине аэропорта
+          - name: city
+            description: Город
+          - name: coordinates
+            description: Координаты (Широта, Долгота)
+          - name: timezone
+            description: Часовой пояс аэропорта
+      - name: seats
+        description: "Места в самолетах"
+        columns:
+          - name: aircraft_code
+            description: Код модели самолета
+          - name: seat_no
+            description: Номер места в самолете
+          - name: fare_conditions
+            description: Класс обслуживания
+      - name: boarding_passes
+        description: "Посадочные талоны пасажиров (регистрация на рейс)"
+        columns:
+          - name: ticket_no
+            description: Номер билета
+          - name: flight_id
+            description: Идентификатор рейса
+          - name: boarding_no
+            description: Номер посадочного талона
+          - name: seat_no
+            description: Номер места в самолете
+      - name: flights
+        description: "Рейсы"
+        config:  
+          loaded_at_field: actual_departure
+          freshness:  
+            warn_after: {count: 1825, period: day}  
+            error_after: {count: 3650, period: day}
+        columns:
+          - name: flight_id
+            description: Идентификатор рейса
+          - name: flight_no
+            description: Номер рейса 
+          - name: scheduled_departure
+            description: Плановая дата и время вылета
+          - name: scheduled_arrival
+            description: Плановая дата и время прилета
+          - name: departure_airport
+            description: Код аэропорта вылета
+          - name: arrival_airport
+            description: Код аэропорта прилета
+          - name: status
+            description: Текущий статус рейса
+          - name: aircraft_code
+            description: Код модели самолета
+          - name: actual_departure
+            description: Фактическая дата и времы вылета 
+          - name: actual_arrival
+            description: Фактическая дата и время прибытия рейса
+      - name: ticket_flights
+        description: "Связка билет-рейс"
+        columns:
+          - name: ticket_no
+            description: Номер билета
+          - name: flight_id
+            description: Идентификатор рейса
+          - name: fare_conditions
+            description: Класс обслуживания
+          - name: amount
+            description: Стоимость билета
+      - name: tickets
+        description: "Билеты"
+        columns:
+          - name: ticket_no
+            description: Номер билета
+          - name: book_ref
+            description: Номер бронирования
+          - name: passenger_id
+            description: Идентификатор пасажира 
+          - name: passenger_name
+            description: Имя/Фамилия пасажира
+          - name: contact_data
+            description: Контактные данные пасажира
+      - name: bookings
+        description: Бронирования
+        columns:
+          - name: book_ref
+            description: Номер бронирования
+          - name: book_date
+            description: Дата бронирования
+          - name: total_amount
+            description: Стоимость броонирования
