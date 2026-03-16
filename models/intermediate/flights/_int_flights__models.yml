@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: fct_bookings
+    description: Факты бронирования
+    columns:
+      - name: book_ref
+        description: Номер бронирования
+      - name: book_date
+        description: Дата бронирования
+      - name: total_amount
+        description: Стоимость бронирования
+
+  - name: fct_flights
+    description: Факты перелетов
+    columns:
+      - name: flight_id
+        description: Идентификатор рейса
+      - name: flight_no
+        description: Номер рейса
+      - name: scheduled_departure
+        description: Плановая дата и время вылета
+      - name: scheduled_arrival
+        description: Плановая дата и время прилета
+      - name: departure_airport_id
+        description: Код аэропорта вылета
+      - name: arrival_airport_id
+        description: Код аэропорта прилета
+      - name: status
+        description: Текущий статус рейса
+      - name: aircraft_id
+        description: Код модели самолета
+      - name: actual_departure
+        description: Фактическая дата и время вылета
+      - name: actual_arrival
+        description: Фактическая дата и время прибытия рейса
+      - name: load_date
+        description: Дата загрузки
+    
+  - name: fct_ticket_flights
+    description: "Связка билет-рейс"
+    columns:
+      - name: ticket_no
+        description: Номер билета
+      - name: flight_id
+        description: Идентификатор рейса
+      - name: fare_conditions
+        description: Класс обслуживания
+      - name: amount
+        description: Стоимость билета
+      - name: boarding_pass_exists
+        description: Наличие посадочного талона
+      - name: boarding_no
+        description: Номер посадочного талона
+      - name: seat_no
+        description: Номер места в самолете
+      - name: load_date
+        description: Дата загрузки
+  
+  - name: fct_tickets
+    description: Билеты 
+    columns:
+      - name: ticket_no
+        description: Номер билета
+      - name: book_ref
+        description: Номер бронирования
+      - name: passenger_id
+        description: Идентификатор пасажира 
+      - name: passenger_name
+        description: Имя/Фамилия пасажира
+      - name: contact_data
+        description: Контактные данные пасажира

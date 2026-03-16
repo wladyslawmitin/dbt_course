@@ -5,7 +5,7 @@ sources:
     description: Данные из БД авиаперелетов
     tables:
       - name: aircrafts
-        description: "Модели самолетов"
+        description: Модели самолетов
         columns:
           - name: aircraft_code
             description: Код модели самолета
@@ -13,8 +13,9 @@ sources:
             description: Наименование модели самолета
           - name: range
             description: Дальность перелета самолета
+
       - name: airports
-        description: "Аэропорты"
+        description: Аэропорты
         columns:
           - name: airport_code
             description: Код аэропорта
@@ -26,8 +27,9 @@ sources:
             description: Координаты (Широта, Долгота)
           - name: timezone
             description: Часовой пояс аэропорта
+
       - name: seats
-        description: "Места в самолетах"
+        description: Места в самолетах
         columns:
           - name: aircraft_code
             description: Код модели самолета
@@ -35,8 +37,9 @@ sources:
             description: Номер места в самолете
           - name: fare_conditions
             description: Класс обслуживания
+
       - name: boarding_passes
-        description: "Посадочные талоны пасажиров (регистрация на рейс)"
+        description: Посадочные талоны пасажиров (регистрация на рейс)
         columns:
           - name: ticket_no
             description: Номер билета
@@ -46,8 +49,9 @@ sources:
             description: Номер посадочного талона
           - name: seat_no
             description: Номер места в самолете
+
       - name: flights
-        description: "Рейсы"
+        description: Рейсы
         config:  
           loaded_at_field: actual_departure
           freshness:  
@@ -74,8 +78,9 @@ sources:
             description: Фактическая дата и времы вылета 
           - name: actual_arrival
             description: Фактическая дата и время прибытия рейса
+
       - name: ticket_flights
-        description: "Связка билет-рейс"
+        description: Связка билет-рейс
         columns:
           - name: ticket_no
             description: Номер билета
@@ -85,8 +90,9 @@ sources:
             description: Класс обслуживания
           - name: amount
             description: Стоимость билета
+
       - name: tickets
-        description: "Билеты"
+        description: Билеты
         columns:
           - name: ticket_no
             description: Номер билета
@@ -98,6 +104,7 @@ sources:
             description: Имя/Фамилия пасажира
           - name: contact_data
             description: Контактные данные пасажира
+            
       - name: bookings
         description: Бронирования
         columns:
