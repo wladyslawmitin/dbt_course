@@ -1,6 +1,6 @@
 sources:
   - name: demo_src
-    database: dwh_flight # По-умолчанию берется из profiles.yml
+    database: dwh_flight # По умолчанию берется из profiles.yml
     schema: demo_src # Если name и schema совпадают не обязательно указывать
     description: Данные из БД авиаперелетов
     tables:
@@ -20,7 +20,7 @@ sources:
           - name: airport_code
             description: Код аэропорта
           - name: airport_name
-            description: Наименоваине аэропорта
+            description: Наименование аэропорта
           - name: city
             description: Город
           - name: coordinates
@@ -39,7 +39,7 @@ sources:
             description: Класс обслуживания
 
       - name: boarding_passes
-        description: Посадочные талоны пасажиров (регистрация на рейс)
+        description: Посадочные талоны пассажиров (регистрация на рейс)
         columns:
           - name: ticket_no
             description: Номер билета
@@ -75,7 +75,7 @@ sources:
           - name: aircraft_code
             description: Код модели самолета
           - name: actual_departure
-            description: Фактическая дата и времы вылета 
+            description: Фактическая дата и время вылета 
           - name: actual_arrival
             description: Фактическая дата и время прибытия рейса
 
@@ -99,11 +99,11 @@ sources:
           - name: book_ref
             description: Номер бронирования
           - name: passenger_id
-            description: Идентификатор пасажира 
+            description: Идентификатор пассажира 
           - name: passenger_name
-            description: Имя/Фамилия пасажира
+            description: Имя/Фамилия пассажира
           - name: contact_data
-            description: Контактные данные пасажира
+            description: Контактные данные пассажира
             
       - name: bookings
         description: Бронирования
@@ -113,4 +113,4 @@ sources:
           - name: book_date
             description: Дата бронирования
           - name: total_amount
-            description: Стоимость броонирования
+            description: Стоимость бронирования

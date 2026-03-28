@@ -12,7 +12,7 @@ SELECT
     CASE 
         WHEN bp.boarding_no IS NOT NULL THEN 1
         ELSE 0
-    END AS boarding_pass_exist,
+    END AS boarding_pass_exists,
     bp.boarding_no,
     bp.seat_no,
     CURRENT_DATE AS load_date

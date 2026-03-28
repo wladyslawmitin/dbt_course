@@ -3,70 +3,141 @@ version: 2
 models:
   - name: fct_bookings
     description: Факты бронирования
+    docs:
+      show: true
+      node_color: red
+    latest_version: 1
+    versions: 
+      - v: 1
+    config:
+      contract: {enforced: true}
+    meta:
+      owner: 'example_email@gmail.com'
+      contact_tg: tg@link
+      status: in_dev
     columns:
       - name: book_ref
         description: Номер бронирования
+        data_type: varchar(8)
       - name: book_date
+        data_type: timestamptz
         description: Дата бронирования
       - name: total_amount
-        description: Стоимость бронирования
+        data_type: numeric(10, 2)      
+        description: Стоимость бронирования 
+        constraints:
+          - type: check
+            expression: "total_amount > 0"
+        tests:
+          - not_null
+        meta:
+          owner: finance_team 
+        quote: false
 
   - name: fct_flights
     description: Факты перелетов
+    docs:
+      show: true
+      node_color: purple
+    meta:
+      owner: 'example_email@gmail.com' 
     columns:
       - name: flight_id
         description: Идентификатор рейса
+        data_type: int4
       - name: flight_no
         description: Номер рейса
+        data_type: bpchar(6)
       - name: scheduled_departure
         description: Плановая дата и время вылета
+        data_type: timestamptz
       - name: scheduled_arrival
         description: Плановая дата и время прилета
+        data_type: timestamptz
       - name: departure_airport_id
         description: Код аэропорта вылета
+        data_type: bpchar(3)
       - name: arrival_airport_id
         description: Код аэропорта прилета
+        data_type: bpchar(3)
       - name: status
         description: Текущий статус рейса
+        data_type: varchar(20)
       - name: aircraft_id
         description: Код модели самолета
+        data_type: bpchar(3)
       - name: actual_departure
         description: Фактическая дата и время вылета
+        data_type: timestamptz
       - name: actual_arrival
         description: Фактическая дата и время прибытия рейса
+        data_type: timestamptz
       - name: load_date
         description: Дата загрузки
+        data_type: date
     
   - name: fct_ticket_flights
     description: "Связка билет-рейс"
+    docs:
+      show: true
+      node_color: green
+    config:
+      contract: {enforced: true}
+    meta:
+      owner: 'example_email@gmail.com' 
     columns:
       - name: ticket_no
         description: Номер билета
+        data_type: bpchar(13)
+        constraints:
+          - type: not_null
       - name: flight_id
         description: Идентификатор рейса
+        data_type: int4
+        constraints:
+          - type: not_null
       - name: fare_conditions
         description: Класс обслуживания
+        data_type: varchar(10)
       - name: amount
         description: Стоимость билета
+        data_type: numeric(10, 2)
+        constraints:
+          - type: check
+            expression: 'amount > 0'
       - name: boarding_pass_exists
         description: Наличие посадочного талона
+        data_type: int4
       - name: boarding_no
         description: Номер посадочного талона
+        data_type: int4
       - name: seat_no
         description: Номер места в самолете
+        data_type: varchar(4)
       - name: load_date
         description: Дата загрузки
+        data_type: date
   
   - name: fct_tickets
-    description: Билеты 
+    description: Билеты
+    docs:
+      show: true
+      node_color: orange
+    meta:
+      owner: 'example_email@gmail.com'
     columns:
       - name: ticket_no
         description: Номер билета
+        data_type: bpchar(13)
       - name: book_ref
         description: Номер бронирования
+        data_type: bpchar(6)
       - name: passenger_id
-        description: Идентификатор пасажира 
+        description: Идентификатор пассажира 
+        data_type: varchar(20)
       - name: passenger_name
-        description: Имя/Фамилия пасажира
+        description: Имя/Фамилия пассажира
+        data_type: text
       - name: contact_data
-        description: Контактные данные пасажира
+        description: Контактные данные пассажира
+        data_type: jsonb
